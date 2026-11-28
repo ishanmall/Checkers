@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>3D Checkers</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+</head>
+<body>
+  <main id="viewport-wrap">
+    <div id="canvas-container"></div>
+
+    <!-- Minimal Floating Controls -->
+    <div id="top-controls" class="hidden">
+      <div class="control-bar">
+        <button class="ctrl-btn" id="btn-mode">Change Mode</button>
+        <button class="ctrl-btn restart" id="btn-restart">Restart Match</button>
+      </div>
+
+      <div class="status-row">
+        <div class="turn-pill">
+          <span class="turn-dot red" id="turn-dot"></span>
+          <span id="turn-text">Red to Move</span>
+        </div>
+        <div class="thinking-pill hidden" id="thinking-pill">
+          <span class="spinner"></span>
+          <span>Computer Thinking...</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Start Mode Selection Modal -->
+  <div id="start-modal" class="modal">
+    <div class="modal-card start-card">
+      <h2>3D Checkers</h2>
+      <p>Choose your match mode to begin</p>
+      <div class="mode-choices">
+        <button class="mode-btn" data-mode="ai">
+          <span class="mode-title">Computer 1 vs 1</span>
+          <span class="mode-sub">Challenge Grandmaster Physics AI</span>
+        </button>
+        <button class="mode-btn" data-mode="pvp">
+          <span class="mode-title">Players 1 vs 1</span>
+          <span class="mode-sub">Local Pass &amp; Play on Same Device</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Over Modal -->
+  <div id="gameover-modal" class="modal hidden">
+    <div class="modal-card">
+      <h2 id="gameover-title">Match Over</h2>
+      <p id="gameover-sub">Red wins the match.</p>
+      <div class="gameover-actions">
+        <button id="btn-rematch" class="ctrl-btn restart">Restart Match</button>
+        <button id="btn-gameover-mode" class="ctrl-btn">Change Mode</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
